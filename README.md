@@ -33,4 +33,11 @@ The build updates `docs/index.html`, `docs/guide-data.json`, and 22 files in `do
 
 ## Publish
 
-Commit the source changes and the rebuilt files together. GitHub Pages serves `/docs` from `main`. Keep `docs/.nojekyll` so GitHub serves the Markdown downloads unchanged.
+GitHub Pages serves the root of `gh-pages`. The branch contains only the contents of `docs/`. Keep `docs/.nojekyll` so GitHub serves the Markdown downloads unchanged.
+
+1. Rebuild the guide and review the changes in `docs/`.
+2. Commit the source and rebuilt files together and push to `main`.
+3. Run `sh scripts/publish.sh` from a clean checkout of the latest `main`.
+4. Check the [Pages deployment](https://github.com/asabla/code-intent/actions) before sharing the updated guide.
+
+The script checks that the build is current and pushes a new commit to `gh-pages` only when the site files have changed. It uses Git and Python 3 and leaves your current branch checked out.
