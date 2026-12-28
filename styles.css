@@ -1457,7 +1457,7 @@ details[open] > summary > .disclosure-symbol {
   }
 }
 
-/* Evidence summaries keep findings, limits, and application separate. */
+/* Source summaries keep findings, limits, and application separate. */
 [hidden] {
   display: none !important;
 }
@@ -1479,17 +1479,17 @@ details[open] > summary > .disclosure-symbol {
   color: #607381;
 }
 
-.evidence-entry {
+.source-entry {
   padding: 26px 0;
   border-bottom: 1px solid #dce4e9;
   scroll-margin-top: 100px;
 }
 
-.evidence-entry:last-of-type {
+.source-entry:last-of-type {
   border-bottom: 0;
 }
 
-.evidence-label {
+.source-label {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1498,7 +1498,7 @@ details[open] > summary > .disclosure-symbol {
   color: #607486;
 }
 
-.evidence-label > span:first-child {
+.source-label > span:first-child {
   padding: 2px 7px;
   border: 1px solid #b6c9d7;
   border-radius: 2px;
@@ -1506,16 +1506,16 @@ details[open] > summary > .disclosure-symbol {
   font: 11px/1.5 var(--mono);
 }
 
-.evidence-entry h3 {
+.source-entry h3 {
   margin: 15px 0 20px;
   font-size: 19px;
 }
 
-.evidence-entry dl {
+.source-entry dl {
   margin: 0;
 }
 
-.evidence-entry dl > div {
+.source-entry dl > div {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 21px;
@@ -1523,18 +1523,18 @@ details[open] > summary > .disclosure-symbol {
   font-size: 14px;
 }
 
-.evidence-entry dt {
+.source-entry dt {
   color: #405f74;
   font-size: 12px;
   font-weight: 600;
 }
 
-.evidence-entry dd {
+.source-entry dd {
   margin: 0;
   color: #425965;
 }
 
-.evidence-entry dd a {
+.source-entry dd a {
   margin-left: 5px;
   white-space: nowrap;
 }
@@ -1664,26 +1664,26 @@ details[open] > summary > .disclosure-symbol {
     display: none;
   }
 
-  .evidence-entry {
+  .source-entry {
     padding: 23px 0;
   }
 
-  .evidence-entry h3 {
+  .source-entry h3 {
     font-size: 18px;
     margin: 14px 0 17px;
   }
 
-  .evidence-entry dl > div {
+  .source-entry dl > div {
     display: block;
     margin-top: 16px;
     font-size: 13px;
   }
 
-  .evidence-entry dt {
+  .source-entry dt {
     margin-bottom: 6px;
   }
 
-  .evidence-label {
+  .source-label {
     font-size: 11px;
   }
 
