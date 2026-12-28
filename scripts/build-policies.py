@@ -97,15 +97,15 @@ def render_policies(policies):
 </section>'''
 
 
-def render_evidence(evidence):
+def render_sources(sources):
     entries = []
-    for item in evidence:
-        entries.append(f'''<article class="evidence-entry" id="study-{item['id']}">
-  <div class="evidence-label"><span>{item['id']}</span><span>{escape(item['kind'])}</span></div>
+    for item in sources:
+        entries.append(f'''<article class="source-entry" id="study-{item['id']}">
+  <div class="source-label"><span>{item['id']}</span><span>{escape(item['kind'])}</span></div>
   <h3>{escape(item['topic'])}</h3>
   <dl><div><dt>Finding or guidance</dt><dd>{escape(item['finding'])} <a href="{escape(item['url'], quote=True)}">[{item['id']}]</a></dd></div><div><dt>Limit</dt><dd>{escape(item['limit'])}</dd></div><div><dt>Application in this guide</dt><dd>{escape(item['application'])}</dd></div></dl>
 </article>''')
-    return '''<section id="research" class="doc-section" aria-labelledby="research-title"><span id="evidence" class="anchor-target"></span>
+    return '''<section id="research" class="doc-section" aria-labelledby="research-title"><span id="sources" class="anchor-target"></span>
 <h2 id="research-title"><span class="section-number">2</span>Research and limits</h2>
 <p>These sources explain the basis and limits of the recommendations. The application statements below are interpretations for this guide.</p>
 <div class="table-container"><table><caption>Source types</caption><thead><tr><th scope="col">Type</th><th scope="col">What it establishes</th></tr></thead><tbody><tr><th scope="row">Empirical research</th><td>Results for the participants, code, and tasks studied.</td></tr><tr><th scope="row">Official guidance</th><td>A community or maintainer recommendation.</td></tr><tr><th scope="row">Repository policy</th><td>A local rule, such as one blank line or a numeric limit.</td></tr></tbody></table></div>
@@ -114,9 +114,9 @@ def render_evidence(evidence):
 </section>'''
 
 
-def render_bibliography(evidence):
+def render_bibliography(sources):
     entries = []
-    for item in evidence:
+    for item in sources:
         entries.append(f'<li><span class="reference-id">{item["id"]}</span><div><a href="{escape(item["url"], quote=True)}">{escape(item["title"])}</a><p>{escape(item["authors"])}</p><p>{escape(item["publication"])}</p></div></li>')
     return '<h3>Research and guidance references</h3><ol class="bibliography">' + '\n'.join(entries) + '</ol>'
 
@@ -151,7 +151,7 @@ def write_instructions(policies, general):
 
 def main():
     policies = read_json('policies.json')
-    evidence = read_json('evidence.json')
+    sources = read_json('sources.json')
     examples = read_json('examples.json')
     procedures = read_json('procedures.json')
     general = (CONTENT / 'general-instructions.md').read_text()
@@ -161,8 +161,8 @@ def main():
         '{{AFTER_CODE}}': escape(examples['go']['grouped']),
         '{{EXISTING_PROCEDURE}}': render_procedure(procedures['existing']),
         '{{LANGUAGE_POLICIES}}': render_policies(policies),
-        '{{EVIDENCE_SECTION}}': render_evidence(evidence),
-        '{{BIBLIOGRAPHY}}': render_bibliography(evidence),
+        '{{SOURCES_SECTION}}': render_sources(sources),
+        '{{BIBLIOGRAPHY}}': render_bibliography(sources),
         '{{INSTRUCTION_OPTIONS}}': '<option value="general">General requirements</option>' + ''.join(f'<option value="{p["id"]}">{escape(p["name"])}</option>' for p in policies),
         '{{GENERAL_INSTRUCTIONS}}': escape(general),
     }
@@ -175,7 +175,7 @@ def main():
     data = {'examples': examples, 'procedures': procedures}
     (DIST / 'guide-data.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     write_instructions(policies, general)
-    print(f'Built the evidence guide and {len(policies) + 1} instruction documents.')
+    print(f'Built the reference guide and {len(policies) + 1} instruction documents.')
 
 
 if __name__ == '__main__':

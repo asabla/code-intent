@@ -2,10 +2,10 @@
 # Publish the committed docs tree without switching branches or force-pushing.
 set -eu
 cd "$(dirname "$0")/.."
-git fetch origin main gh-pages
-source_commit=$(git rev-parse origin/main)
+git fetch origin website-source gh-pages
+source_commit=$(git rev-parse origin/website-source)
 if [ "$(git rev-parse HEAD)" != "$source_commit" ] || [ -n "$(git status --porcelain)" ]; then
-    echo "Commit and push your changes, then run this from a clean checkout of origin/main." >&2
+    echo "Commit and push your changes, then run this from a clean checkout of origin/website-source." >&2
     exit 1
 fi
 

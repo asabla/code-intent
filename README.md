@@ -2,6 +2,8 @@
 
 [Read the reference edition](https://asabla.github.io/code-intent/)
 
+This branch maintains the guide. The [installable skills](https://github.com/asabla/code-intent) live on the default branch.
+
 This guide covers source-code readability, the research behind the recommendations, and how to apply them in a repository. It includes interactive examples, 21 language guides, and downloadable Markdown instructions.
 
 ## Edit the guide
@@ -9,7 +11,7 @@ This guide covers source-code readability, the research behind the recommendatio
 | File | Contents |
 | --- | --- |
 | `content/page.html` | Page template and general procedures |
-| `content/evidence.json` | Research findings, limitations, and references |
+| `content/sources.json` | Research findings, limitations, and references |
 | `content/policies.json` | Language guides, tool settings, and commands |
 | `content/popularity.json` | Archived TIOBE selection snapshot for October 2026 |
 | `content/general-instructions.md` | Shared text for all generated instructions |
@@ -36,8 +38,8 @@ The build updates `docs/index.html`, `docs/guide-data.json`, and 22 files in `do
 GitHub Pages serves the root of `gh-pages`. The branch contains only the contents of `docs/`. Keep `docs/.nojekyll` so GitHub serves the Markdown downloads unchanged.
 
 1. Rebuild the guide and review the changes in `docs/`.
-2. Commit the source and rebuilt files together and push to `main`.
-3. Run `sh scripts/publish.sh` from a clean checkout of the latest `main`.
+2. Commit the source and rebuilt files together and push to `website-source`.
+3. Run `sh scripts/publish.sh` from a clean checkout of the latest `website-source`.
 4. Check the [Pages deployment](https://github.com/asabla/code-intent/actions) before sharing the updated guide.
 
 The script checks that the build is current and pushes a new commit to `gh-pages` only when the site files have changed. It uses Git and Python 3 and leaves your current branch checked out.

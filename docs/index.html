@@ -86,37 +86,37 @@
         <p>Exclude generated code, vendored dependencies, and third-party assets.</p>
       </section>
 
-      <section id="research" class="doc-section" aria-labelledby="research-title"><span id="evidence" class="anchor-target"></span>
+      <section id="research" class="doc-section" aria-labelledby="research-title"><span id="sources" class="anchor-target"></span>
 <h2 id="research-title"><span class="section-number">2</span>Research and limits</h2>
 <p>These sources explain the basis and limits of the recommendations. The application statements below are interpretations for this guide.</p>
 <div class="table-container"><table><caption>Source types</caption><thead><tr><th scope="col">Type</th><th scope="col">What it establishes</th></tr></thead><tbody><tr><th scope="row">Empirical research</th><td>Results for the participants, code, and tasks studied.</td></tr><tr><th scope="row">Official guidance</th><td>A community or maintainer recommendation.</td></tr><tr><th scope="row">Repository policy</th><td>A local rule, such as one blank line or a numeric limit.</td></tr></tbody></table></div>
-<article class="evidence-entry" id="study-E1">
-  <div class="evidence-label"><span>E1</span><span>Controlled experiment</span></div>
+<article class="source-entry" id="study-E1">
+  <div class="source-label"><span>E1</span><span>Controlled experiment</span></div>
   <h3>Indentation can help readers follow control flow</h3>
   <dl><div><dt>Finding or guidance</dt><dd>A 2024 experiment used generated tasks with 27 participants. Participants read indented if-statements faster in the tested tasks. <a href="https://link.springer.com/article/10.1007/s10664-024-10531-y">[E1]</a></dd></div><div><dt>Limit</dt><dd>The experiment studied generated control flow. It does not establish an effect for every language, spacing rule, or maintenance task.</dd></div><div><dt>Application in this guide</dt><dd>Keep indentation consistent. Preserve visible nesting when you edit control flow.</dd></div></dl>
 </article>
-<article class="evidence-entry" id="study-E2">
-  <div class="evidence-label"><span>E2</span><span>Comprehension study</span></div>
+<article class="source-entry" id="study-E2">
+  <div class="source-label"><span>E2</span><span>Comprehension study</span></div>
   <h3>Identifier names can supply information about purpose</h3>
   <dl><div><dt>Finding or guidance</dt><dd>Over 100 programmers described 12 functions with different identifier forms. Full-word names produced the highest average description scores. <a href="https://hank.feild.org/publications/icpc06-name.pdf">[E2]</a></dd></div><div><dt>Limit</dt><dd>Full words and abbreviations did not differ significantly in the reported question-level comparisons. Familiar algorithms also reduced the need for informative names.</dd></div><div><dt>Application in this guide</dt><dd>Choose names that identify the operation. Keep established domain abbreviations when they remain clear.</dd></div></dl>
 </article>
-<article class="evidence-entry" id="study-E3">
-  <div class="evidence-label"><span>E3</span><span>Systematic literature review</span></div>
+<article class="source-entry" id="study-E3">
+  <div class="source-label"><span>E3</span><span>Systematic literature review</span></div>
   <h3>Formatting studies report mixed results</h3>
   <dl><div><dt>Finding or guidance</dt><dd>A 2023 review examined 15 papers on formatting and code legibility. Several results were null or contradictory. <a href="https://arxiv.org/html/2208.12141v3">[E3]</a></dd></div><div><dt>Limit</dt><dd>Some vertical-spacing comparisons found no statistically significant difference. The reviewed studies used different tasks, languages, and participant groups.</dd></div><div><dt>Application in this guide</dt><dd>Treat the one-blank-line rule as repository policy. Assess whether the rule helps reviewers follow representative code.</dd></div></dl>
 </article>
-<article class="evidence-entry" id="study-E4">
-  <div class="evidence-label"><span>E4</span><span>Empirical study</span></div>
+<article class="source-entry" id="study-E4">
+  <div class="source-label"><span>E4</span><span>Empirical study</span></div>
   <h3>A metric score does not establish comprehension</h3>
   <dl><div><dt>Finding or guidance</dt><dd>A 2017 study collected 324 evaluations from 46 participants. The evaluated metrics did not adequately capture code understandability in that study. <a href="https://www.cs.wm.edu/~dposhyvanyk/pubs/ASE%2717-Readability.pdf">[E4]</a></dd></div><div><dt>Limit</dt><dd>The result concerns the evaluated metrics and tasks. It does not show that every possible metric must fail.</dd></div><div><dt>Application in this guide</dt><dd>Use metrics to identify code for review. Keep the manual review of group purpose and function responsibility.</dd></div></dl>
 </article>
-<article class="evidence-entry" id="study-G1">
-  <div class="evidence-label"><span>G1</span><span>Official style guidance</span></div>
+<article class="source-entry" id="study-G1">
+  <div class="source-label"><span>G1</span><span>Official style guidance</span></div>
   <h3>Use blank lines to identify logical sections</h3>
   <dl><div><dt>Finding or guidance</dt><dd>PEP 8 recommends sparing blank lines inside functions to identify logical sections. It also discourages compound statements on one line. <a href="https://peps.python.org/pep-0008/">[G1]</a></dd></div><div><dt>Limit</dt><dd>PEP 8 is Python community guidance. It is not a controlled experiment or a universal language specification.</dd></div><div><dt>Application in this guide</dt><dd>Keep related operations together. Select spacing rules that fit the language and repository.</dd></div></dl>
 </article>
-<article class="evidence-entry" id="study-G2">
-  <div class="evidence-label"><span>G2</span><span>Design guidance</span></div>
+<article class="source-entry" id="study-G2">
+  <div class="source-label"><span>G2</span><span>Design guidance</span></div>
   <h3>Give each function one logical operation</h3>
   <dl><div><dt>Finding or guidance</dt><dd>C++ Core Guidelines F.2 recommends one logical operation per function. F.1 recommends names for meaningful operations. <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f2-a-function-should-perform-a-single-logical-operation">[G2]</a></dd></div><div><dt>Limit</dt><dd>This is design guidance. It does not establish a universal statement-count limit or prove that every extraction improves comprehension.</dd></div><div><dt>Application in this guide</dt><dd>Extract a function when its name identifies a useful operation. Reject helpers that only reduce a metric.</dd></div></dl>
 </article>
@@ -1087,6 +1087,7 @@ stylelint &quot;src/**/*.css&quot; --max-warnings 0</code></pre><p>Use the pinne
 
       <section id="instructions" class="doc-section" aria-labelledby="instructions-title">
         <h2 id="instructions-title"><span class="section-number">8</span>Reusable instructions</h2>
+        <p>For a read-only review, a targeted refactor or help configuring checks, <a href="https://github.com/asabla/code-intent#install-the-plugin">install the Code with intent skills</a> for Codex or Claude Code.</p>
         <p>Copy these instructions into a coding session or repository guidance.</p>
         <p>Each language document contains the general requirements and the selected language policy.</p>
         <div class="instruction-controls">
