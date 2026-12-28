@@ -1,0 +1,74 @@
+[
+  {
+    "id": "E1",
+    "kind": "Controlled experiment",
+    "topic": "Indentation can help readers follow control flow",
+    "finding": "A 2024 experiment used generated tasks with 27 participants. Participants read indented if-statements faster in the tested tasks.",
+    "limit": "The experiment studied generated control flow. It does not establish an effect for every language, spacing rule, or maintenance task.",
+    "application": "Keep indentation consistent. Preserve visible nesting when you edit control flow.",
+    "title": "Indentation and reading time: a randomized control trial on the differences between generated indented and non-indented if-statements",
+    "authors": "Stefan Hanenberg, Johannes Morzeck, and Volker Gruhn",
+    "publication": "Empirical Software Engineering 29, article 134 (2024)",
+    "url": "https://link.springer.com/article/10.1007/s10664-024-10531-y"
+  },
+  {
+    "id": "E2",
+    "kind": "Comprehension study",
+    "topic": "Identifier names can supply information about purpose",
+    "finding": "Over 100 programmers described 12 functions with different identifier forms. Full-word names produced the highest average description scores.",
+    "limit": "Full words and abbreviations did not differ significantly in the reported question-level comparisons. Familiar algorithms also reduced the need for informative names.",
+    "application": "Choose names that identify the operation. Keep established domain abbreviations when they remain clear.",
+    "title": "What's in a Name? A Study of Identifiers",
+    "authors": "Dawn Lawrie, Christopher Morrell, Henry Feild, and David Binkley",
+    "publication": "14th IEEE International Conference on Program Comprehension (2006)",
+    "url": "https://hank.feild.org/publications/icpc06-name.pdf"
+  },
+  {
+    "id": "E3",
+    "kind": "Systematic literature review",
+    "topic": "Formatting studies report mixed results",
+    "finding": "A 2023 review examined 15 papers on formatting and code legibility. Several results were null or contradictory.",
+    "limit": "Some vertical-spacing comparisons found no statistically significant difference. The reviewed studies used different tasks, languages, and participant groups.",
+    "application": "Treat the one-blank-line rule as repository policy. Assess whether the rule helps reviewers follow representative code.",
+    "title": "A Systematic Literature Review on the Impact of Formatting Elements on Code Legibility",
+    "authors": "Delano Oliveira, Reydne Santos, Fernanda Madeiral, Hidehiko Masuhara, and Fernando Castor",
+    "publication": "Journal of Systems and Software (2023). Author manuscript, arXiv:2208.12141v3",
+    "url": "https://arxiv.org/html/2208.12141v3"
+  },
+  {
+    "id": "E4",
+    "kind": "Empirical study",
+    "topic": "A metric score does not establish comprehension",
+    "finding": "A 2017 study collected 324 evaluations from 46 participants. The evaluated metrics did not adequately capture code understandability in that study.",
+    "limit": "The result concerns the evaluated metrics and tasks. It does not show that every possible metric must fail.",
+    "application": "Use metrics to identify code for review. Keep the manual review of group purpose and function responsibility.",
+    "title": "Automatically Assessing Code Understandability: How Far Are We?",
+    "authors": "Simone Scalabrino, Gabriele Bavota, Christopher Vendome, Mario Linares-Vasquez, Denys Poshyvanyk, and Rocco Oliveto",
+    "publication": "32nd IEEE/ACM International Conference on Automated Software Engineering (2017)",
+    "url": "https://www.cs.wm.edu/~dposhyvanyk/pubs/ASE%2717-Readability.pdf"
+  },
+  {
+    "id": "G1",
+    "kind": "Official style guidance",
+    "topic": "Use blank lines to identify logical sections",
+    "finding": "PEP 8 recommends sparing blank lines inside functions to identify logical sections. It also discourages compound statements on one line.",
+    "limit": "PEP 8 is Python community guidance. It is not a controlled experiment or a universal language specification.",
+    "application": "Keep related operations together. Select spacing rules that fit the language and repository.",
+    "title": "PEP 8 - Style Guide for Python Code",
+    "authors": "Guido van Rossum, Barry Warsaw, and Alyssa Coghlan",
+    "publication": "Python Enhancement Proposals. Blank Lines and Other Recommendations sections",
+    "url": "https://peps.python.org/pep-0008/"
+  },
+  {
+    "id": "G2",
+    "kind": "Design guidance",
+    "topic": "Give each function one logical operation",
+    "finding": "C++ Core Guidelines F.2 recommends one logical operation per function. F.1 recommends names for meaningful operations.",
+    "limit": "This is design guidance. It does not establish a universal statement-count limit or prove that every extraction improves comprehension.",
+    "application": "Extract a function when its name identifies a useful operation. Reject helpers that only reduce a metric.",
+    "title": "C++ Core Guidelines, F.1 and F.2",
+    "authors": "Edited by Bjarne Stroustrup and Herb Sutter",
+    "publication": "C++ Core Guidelines, living document",
+    "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f2-a-function-should-perform-a-single-logical-operation"
+  }
+]

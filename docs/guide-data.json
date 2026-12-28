@@ -1,0 +1,98 @@
+{
+  "examples": {
+    "go": {
+      "file": "profile.go",
+      "before": "func updateProfile(id string) error {\n    raw, err := load(id)\n    if err != nil {\n        return err\n    }\n    var profile Profile\n    if err := json.Unmarshal(raw, &profile); err != nil {\n        return err\n    }\n    if err := validate(profile); err != nil {\n        return err\n    }\n    return store.Save(profile)\n}",
+      "grouped": "func updateProfile(id string) error {\n    raw, err := load(id)\n    if err != nil {\n        return err\n    }\n\n    var profile Profile\n    if err := json.Unmarshal(raw, &profile); err != nil {\n        return err\n    }\n    if err := validate(profile); err != nil {\n        return err\n    }\n\n    return store.Save(profile)\n}",
+      "extracted": "func updateProfile(id string) error {\n    raw, err := load(id)\n    if err != nil {\n        return err\n    }\n\n    profile, err := parseValidProfile(raw)\n    if err != nil {\n        return err\n    }\n\n    return store.Save(profile)\n}\n\nfunc parseValidProfile(raw []byte) (Profile, error) {\n    var profile Profile\n    if err := json.Unmarshal(raw, &profile); err != nil {\n        return Profile{}, err\n    }\n    if err := validate(profile); err != nil {\n        return Profile{}, err\n    }\n\n    return profile, nil\n}",
+      "groupedNote": "Separate loading, preparation, and storage. Keep parsing and validation in the preparation group. Keep each error check with its operation.",
+      "extractedNote": "The helper parses and validates the profile. The caller loads and stores the profile. Check that error returns keep their order."
+    },
+    "ts": {
+      "file": "profile.ts",
+      "before": "async function updateProfile(id: string): Promise<void> {\n  const raw = await load(id);\n  const profile: Profile = JSON.parse(raw);\n  validate(profile);\n  await store.save(profile);\n}",
+      "grouped": "async function updateProfile(id: string): Promise<void> {\n  const raw = await load(id);\n\n  const profile: Profile = JSON.parse(raw);\n  validate(profile);\n\n  await store.save(profile);\n}",
+      "extracted": "async function updateProfile(id: string): Promise<void> {\n  const raw = await load(id);\n\n  const profile = parseValidProfile(raw);\n\n  await store.save(profile);\n}\n\nfunction parseValidProfile(raw: string): Profile {\n  const profile: Profile = JSON.parse(raw);\n  validate(profile);\n\n  return profile;\n}",
+      "groupedNote": "Separate loading, preparation, and storage. Keep parsing and validation together. The validate function must check the data at runtime.",
+      "extractedNote": "The helper parses and validates the profile. The caller still waits for loading and storage. Check that the operation order remains unchanged."
+    },
+    "py": {
+      "file": "profile.py",
+      "before": "def update_profile(profile_id):\n    raw = load(profile_id)\n    profile = json.loads(raw)\n    validate(profile)\n    store.save(profile)",
+      "grouped": "def update_profile(profile_id):\n    raw = load(profile_id)\n\n    profile = json.loads(raw)\n    validate(profile)\n\n    store.save(profile)",
+      "extracted": "def update_profile(profile_id):\n    raw = load(profile_id)\n\n    profile = parse_valid_profile(raw)\n\n    store.save(profile)\n\n\ndef parse_valid_profile(raw):\n    profile = json.loads(raw)\n    validate(profile)\n\n    return profile",
+      "groupedNote": "Separate loading, preparation, and storage. Keep parsing and validation together. Preserve the indentation.",
+      "extractedNote": "The helper parses and validates the profile. Check that exceptions still stop the operation. Check that the operation order remains unchanged."
+    }
+  },
+  "procedures": {
+    "existing": [
+      [
+        "Read the repository instructions.",
+        "Identify the languages, tools, and CI configuration."
+      ],
+      [
+        "Inspect representative source files.",
+        "Record the existing check results before you change the configuration."
+      ],
+      [
+        "Select the required checks.",
+        "Use the language reference below. Keep stricter existing limits."
+      ],
+      [
+        "Pin each added tool.",
+        "Use the existing dependency mechanism."
+      ],
+      [
+        "Apply safe automatic fixes.",
+        "Keep the changes small enough for a useful code review."
+      ],
+      [
+        "Review the changed structure.",
+        "Check group purpose, function responsibility, evaluation order, and resource lifetime."
+      ],
+      [
+        "Verify the result.",
+        "Run the relevant tests. Run the same readability checks locally and in CI."
+      ],
+      [
+        "Record the acceptance results.",
+        "Use the acceptance criteria in Section 7."
+      ]
+    ],
+    "new": [
+      [
+        "Record the code requirements.",
+        "Put the requirements in the repository instructions."
+      ],
+      [
+        "Select one formatter for each language.",
+        "Use compatible linter or static-analysis rules."
+      ],
+      [
+        "Define the size and complexity limits.",
+        "Use representative functions to assess each proposed limit."
+      ],
+      [
+        "Pin the tool versions.",
+        "Use the project dependency mechanism."
+      ],
+      [
+        "Create a representative code example.",
+        "Apply the code requirements to a real function or template."
+      ],
+      [
+        "Add the checks to the quality command.",
+        "Run the same command locally and in CI."
+      ],
+      [
+        "Review the code manually.",
+        "Check the intent groups and function responsibilities."
+      ],
+      [
+        "Record the acceptance results.",
+        "Use the acceptance criteria in Section 7."
+      ]
+    ]
+  }
+}

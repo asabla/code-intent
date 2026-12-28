@@ -1,0 +1,70 @@
+{
+  "existing": [
+    [
+      "Read the repository instructions.",
+      "Identify the languages, tools, and CI configuration."
+    ],
+    [
+      "Inspect representative source files.",
+      "Record the existing check results before you change the configuration."
+    ],
+    [
+      "Select the required checks.",
+      "Use the language reference below. Keep stricter existing limits."
+    ],
+    [
+      "Pin each added tool.",
+      "Use the existing dependency mechanism."
+    ],
+    [
+      "Apply safe automatic fixes.",
+      "Keep the changes small enough for a useful code review."
+    ],
+    [
+      "Review the changed structure.",
+      "Check group purpose, function responsibility, evaluation order, and resource lifetime."
+    ],
+    [
+      "Verify the result.",
+      "Run the relevant tests. Run the same readability checks locally and in CI."
+    ],
+    [
+      "Record the acceptance results.",
+      "Use the acceptance criteria in Section 7."
+    ]
+  ],
+  "new": [
+    [
+      "Record the code requirements.",
+      "Put the requirements in the repository instructions."
+    ],
+    [
+      "Select one formatter for each language.",
+      "Use compatible linter or static-analysis rules."
+    ],
+    [
+      "Define the size and complexity limits.",
+      "Use representative functions to assess each proposed limit."
+    ],
+    [
+      "Pin the tool versions.",
+      "Use the project dependency mechanism."
+    ],
+    [
+      "Create a representative code example.",
+      "Apply the code requirements to a real function or template."
+    ],
+    [
+      "Add the checks to the quality command.",
+      "Run the same command locally and in CI."
+    ],
+    [
+      "Review the code manually.",
+      "Check the intent groups and function responsibilities."
+    ],
+    [
+      "Record the acceptance results.",
+      "Use the acceptance criteria in Section 7."
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "go": {
+    "file": "profile.go",
+    "before": "func updateProfile(id string) error {\n    raw, err := load(id)\n    if err != nil {\n        return err\n    }\n    var profile Profile\n    if err := json.Unmarshal(raw, &profile); err != nil {\n        return err\n    }\n    if err := validate(profile); err != nil {\n        return err\n    }\n    return store.Save(profile)\n}",
+    "grouped": "func updateProfile(id string) error {\n    raw, err := load(id)\n    if err != nil {\n        return err\n    }\n\n    var profile Profile\n    if err := json.Unmarshal(raw, &profile); err != nil {\n        return err\n    }\n    if err := validate(profile); err != nil {\n        return err\n    }\n\n    return store.Save(profile)\n}",
+    "extracted": "func updateProfile(id string) error {\n    raw, err := load(id)\n    if err != nil {\n        return err\n    }\n\n    profile, err := parseValidProfile(raw)\n    if err != nil {\n        return err\n    }\n\n    return store.Save(profile)\n}\n\nfunc parseValidProfile(raw []byte) (Profile, error) {\n    var profile Profile\n    if err := json.Unmarshal(raw, &profile); err != nil {\n        return Profile{}, err\n    }\n    if err := validate(profile); err != nil {\n        return Profile{}, err\n    }\n\n    return profile, nil\n}",
+    "groupedNote": "Separate loading, preparation, and storage. Keep parsing and validation in the preparation group. Keep each error check with its operation.",
+    "extractedNote": "The helper parses and validates the profile. The caller loads and stores the profile. Check that error returns keep their order."
+  },
+  "ts": {
+    "file": "profile.ts",
+    "before": "async function updateProfile(id: string): Promise<void> {\n  const raw = await load(id);\n  const profile: Profile = JSON.parse(raw);\n  validate(profile);\n  await store.save(profile);\n}",
+    "grouped": "async function updateProfile(id: string): Promise<void> {\n  const raw = await load(id);\n\n  const profile: Profile = JSON.parse(raw);\n  validate(profile);\n\n  await store.save(profile);\n}",
+    "extracted": "async function updateProfile(id: string): Promise<void> {\n  const raw = await load(id);\n\n  const profile = parseValidProfile(raw);\n\n  await store.save(profile);\n}\n\nfunction parseValidProfile(raw: string): Profile {\n  const profile: Profile = JSON.parse(raw);\n  validate(profile);\n\n  return profile;\n}",
+    "groupedNote": "Separate loading, preparation, and storage. Keep parsing and validation together. The validate function must check the data at runtime.",
+    "extractedNote": "The helper parses and validates the profile. The caller still waits for loading and storage. Check that the operation order remains unchanged."
+  },
+  "py": {
+    "file": "profile.py",
+    "before": "def update_profile(profile_id):\n    raw = load(profile_id)\n    profile = json.loads(raw)\n    validate(profile)\n    store.save(profile)",
+    "grouped": "def update_profile(profile_id):\n    raw = load(profile_id)\n\n    profile = json.loads(raw)\n    validate(profile)\n\n    store.save(profile)",
+    "extracted": "def update_profile(profile_id):\n    raw = load(profile_id)\n\n    profile = parse_valid_profile(raw)\n\n    store.save(profile)\n\n\ndef parse_valid_profile(raw):\n    profile = json.loads(raw)\n    validate(profile)\n\n    return profile",
+    "groupedNote": "Separate loading, preparation, and storage. Keep parsing and validation together. Preserve the indentation.",
+    "extractedNote": "The helper parses and validates the profile. Check that exceptions still stop the operation. Check that the operation order remains unchanged."
+  }
+}
