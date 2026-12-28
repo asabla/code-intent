@@ -1,0 +1,24 @@
+{
+  "name": "code-intent",
+  "version": "0.1.0",
+  "description": "Review code readability, refactor without changing behavior, and configure project checks.",
+  "author": {
+    "name": "asabla"
+  },
+  "repository": "https://github.com/asabla/code-intent",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Code with intent",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "shortDescription": "Review readability, refactor code and configure project checks.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Review the current diff for readability without editing files."
+        ]
+      }
+    }
+  }
+}

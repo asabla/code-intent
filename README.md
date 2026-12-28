@@ -1,43 +1,59 @@
 # Code with intent
 
-[Read the reference edition](https://asabla.github.io/code-intent/)
+Three skills for making code easier to follow. Start with a read-only review, request a focused refactor, or set up project checks. Each skill works independently and requires no runtime beyond your agent and the project's own tools.
 
-This guide covers source-code readability, the research behind the recommendations, and how to apply them in a repository. It includes interactive examples, 21 language guides, and downloadable Markdown instructions.
+[Read the guide](https://asabla.github.io/code-intent/) · [Research and sources](research/sources.md) · [Releases](https://github.com/asabla/code-intent/releases)
 
-## Edit the guide
+| Skill | Example request | Scope |
+| --- | --- | --- |
+| [review-readability](plugins/code-intent/skills/review-readability/SKILL.md) | Review the current diff. Where might a reader miss an error path? | Read-only findings |
+| [refactor-readability](plugins/code-intent/skills/refactor-readability/SKILL.md) | Separate parsing from storage in this function and preserve the order of failures. | Handwritten source and relevant tests |
+| [configure-readability](plugins/code-intent/skills/configure-readability/SKILL.md) | Add complexity checks to our pinned linter and run them locally and in CI. | Project tooling with [21 language references](plugins/code-intent/skills/configure-readability/references) |
 
-| File | Contents |
-| --- | --- |
-| `content/page.html` | Page template and general procedures |
-| `content/evidence.json` | Research findings, limitations, and references |
-| `content/policies.json` | Language guides, tool settings, and commands |
-| `content/popularity.json` | Archived TIOBE selection snapshot for October 2026 |
-| `content/general-instructions.md` | Shared text for all generated instructions |
-| `content/procedures.json` | Procedures for new and existing repositories |
-| `content/examples.json` | Code examples and explanations |
+## Install the plugin
 
-The October 2026 ranking determines which 20 entries the guide covers. TypeScript is included with JavaScript, Visual Basic refers to .NET, and HTML/CSS is supplementary. Check tool settings against the versions pinned in your project.
+Register [asabla/marketplace](https://github.com/asabla/marketplace) once. If you already registered it, replace the first command with `codex plugin marketplace upgrade asabla` or `claude plugin marketplace update asabla`.
 
-## Build and preview
-
-Run these commands from the repository root with Python 3. The generator uses the standard library.
+### Codex
 
 ```sh
-python3 scripts/build-policies.py
-python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+codex plugin marketplace add asabla/marketplace
+codex plugin add code-intent@asabla
 ```
 
-Open [the local guide](http://127.0.0.1:8000/). The example controls and instruction selector fetch files over HTTP.
+Start a new session in your project and try `$code-intent:review-readability Review the current diff.`
 
-The build updates `docs/index.html`, `docs/guide-data.json`, and 22 files in `docs/prompts/`. Edit the source files in `content/` to change those outputs. The stylesheet, JavaScript, favicon, and original documents (`generalized.md` and `go-specific.md`) live directly in `docs/` and are preserved by the build.
+### Claude Code
 
-## Publish
+```sh
+claude plugin marketplace add asabla/marketplace
+claude plugin install code-intent@asabla
+```
 
-GitHub Pages serves the root of `gh-pages`. The branch contains only the contents of `docs/`. Keep `docs/.nojekyll` so GitHub serves the Markdown downloads unchanged.
+Start a new session in your project and try `/code-intent:review-readability Review the current diff.`
 
-1. Rebuild the guide and review the changes in `docs/`.
-2. Commit the source and rebuilt files together and push to `main`.
-3. Run `sh scripts/publish.sh` from a clean checkout of the latest `main`.
-4. Check the [Pages deployment](https://github.com/asabla/code-intent/actions) before sharing the updated guide.
+## Individual skills
 
-The script checks that the build is current and pushes a new commit to `gh-pages` only when the site files have changed. It uses Git and Python 3 and leaves your current branch checked out.
+Choose one method to install a single skill in your project. Substitute any skill name from the table. With a recent GitHub CLI that supports `gh skill`, you can pin a release.
+
+```sh
+gh skill install asabla/code-intent review-readability@v0.1.0 --agent codex
+```
+
+Alternatively, use the Skills CLI.
+
+```sh
+npx skills add asabla/code-intent --skill review-readability
+```
+
+For manual installation, copy the complete skill folder from [plugins/code-intent/skills](plugins/code-intent/skills), including its references and license, to the client's skills directory.
+
+## Project conventions
+
+For persistent coding conventions, adapt [this short snippet](conventions.md) in your project's instructions. Use the skills for specific tasks. The [full guide](https://asabla.github.io/code-intent/#instructions) also offers standalone Markdown downloads that combine the workflows.
+
+## Maintenance
+
+The plugin lives in `plugins/code-intent/`. The [website-source branch](https://github.com/asabla/code-intent/tree/website-source) holds the site generator and editable guide. GitHub Pages serves [gh-pages](https://github.com/asabla/code-intent/tree/gh-pages). See [Contributing](CONTRIBUTING.md) for validation and release steps.
+
+The skills are available under the [MIT license](LICENSE). Linked third-party publications retain their own terms.

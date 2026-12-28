@@ -1,0 +1,9 @@
+{
+  "name": "code-intent",
+  "version": "0.1.0",
+  "description": "Review code readability, refactor without changing behavior, and configure project checks.",
+  "author": {
+    "name": "asabla"
+  },
+  "repository": "https://github.com/asabla/code-intent"
+}
